@@ -10,10 +10,34 @@ const directory = [
     tags: ["Camisetas", "Polos", "Sudaderas"],
   },
   {
+    href: "/serigrafia/",
+    name: "Serigrafía textil",
+    text: "Tinta aplicada con pantallas para series de camisetas, sudaderas y bolsas que repiten el mismo diseño.",
+    tags: ["Series", "Colores definidos", "Camisetas y bolsas"],
+  },
+  {
+    href: "/bordado/",
+    name: "Bordado personalizado",
+    text: "Tu logo en hilo, con relieve y textura, para polos, sudaderas, gorras y ropa de trabajo.",
+    tags: ["Polos", "Gorras", "Uniformes"],
+  },
+  {
+    href: "/dtf/",
+    name: "Impresión DTF en prendas",
+    text: "Diseños a todo color sobre la prenda, rentables desde 1 unidad. Eliges zona y tamaño en la ficha.",
+    tags: ["Todo color", "Desde 1 unidad", "Pecho, espalda y mangas"],
+  },
+  {
     href: "/fullprint/",
     name: "Camisetas fullprint y sublimación",
     text: "Diseña más allá del pecho. La impresión fullprint integra colores, gráficos y patrocinadores en toda la superficie de la prenda, con fabricación propia en Tenerife.",
     tags: ["Equipaciones deportivas", "Camisetas de eventos", "Ropa para clubes"],
+  },
+  {
+    href: "/equipaciones-deportivas/",
+    name: "Equipaciones deportivas personalizadas",
+    text: "Equipaciones fullprint para clubes y equipos con vuestros colores, patrocinadores, nombres y dorsales.",
+    tags: ["Clubes", "Nombres y dorsales", "Fútbol, baloncesto, pádel"],
   },
   {
     href: "/merchandising/",
@@ -26,6 +50,18 @@ const directory = [
     name: "Rotulación, lonas y cartelería",
     text: "Soportes para que tu negocio o evento gane presencia: lonas, banderas, vinilos y cartelería con una imagen coherente.",
     tags: ["Lonas", "Banderas", "Vinilos"],
+  },
+  {
+    href: "/rotulacion-vehiculos/",
+    name: "Rotulación de vehículos y furgonetas",
+    text: "Tu marca adaptada a las formas de tu furgoneta o coche de empresa, o en imantados impresos a medida.",
+    tags: ["Furgonetas", "Coches de empresa", "Imantados"],
+  },
+  {
+    href: "/vinilo-escaparates/",
+    name: "Vinilo para escaparates",
+    text: "Logo, horario, promociones y decoración de temporada para el escaparate de tu tienda o local.",
+    tags: ["Logo y horario", "Promociones", "Tiendas y locales"],
   },
   {
     href: "/diseno-grafico/",

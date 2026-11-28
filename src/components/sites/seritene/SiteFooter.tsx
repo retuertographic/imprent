@@ -17,12 +17,23 @@ const explore: [string, string][] = [
   ["Todos los servicios", "/servicios/"],
 ];
 
+/** Técnicas y servicios con página propia (pages/servicePages.ts). */
+const techniques: [string, string][] = [
+  ["Serigrafía", "/serigrafia/"],
+  ["Bordado", "/bordado/"],
+  ["Impresión DTF", "/dtf/"],
+  ["Equipaciones deportivas", "/equipaciones-deportivas/"],
+  ["Rotulación de vehículos", "/rotulacion-vehiculos/"],
+  ["Vinilo para escaparates", "/vinilo-escaparates/"],
+];
+
 const company: [string, string][] = [
   ["Nuestro equipo", "/sobre-nosotros/"],
   ["Trabajos reales", "/trabajos/"],
   ["Nuestros valores", "/nuestros-valores/"],
   ["Catálogos", "/catalogos/"],
   ["Ideas y guías", "/blog/"],
+  ["Zonas de servicio", "/zonas/"],
   ["Contacto", "/contacto/"],
 ];
 
@@ -31,7 +42,7 @@ export function SiteFooter() {
     <>
       <BrandCta />
       <footer className="brand-footer">
-        <div className="wrap footer-grid">
+        <div className="wrap footer-grid footer-grid-5">
           <div>
             <Link href="/" className="footer-original-logo" aria-label="Seritene, inicio">
               <img
@@ -55,6 +66,14 @@ export function SiteFooter() {
             <strong>Explora</strong>
             {explore.map(([name, href]) => (
               <SiteLink key={href} href={href} className={href === "/dtf-x-metros/" ? "dtf-nav-link" : undefined}>
+                {name}
+              </SiteLink>
+            ))}
+          </div>
+          <div>
+            <strong>Técnicas y servicios</strong>
+            {techniques.map(([name, href]) => (
+              <SiteLink key={href} href={href}>
                 {name}
               </SiteLink>
             ))}

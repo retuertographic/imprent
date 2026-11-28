@@ -1,0 +1,282 @@
+/*
+ * Páginas de técnicas y servicios (ServicePage con `sections`, `comparison` y `cta`): bloques de guía,
+ * comparativa y llamada final. También la quinta columna del pie («Técnicas y servicios»).
+ */
+
+/* ---------------------------------------------------------------- bloques de guía */
+.service-guide {
+  padding-block: 30px 70px;
+}
+.service-guide-row {
+  border-top: 1px solid var(--brand-line);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 60px;
+  padding-block: 42px;
+}
+.service-guide-row:first-child {
+  border-top: 0;
+}
+.service-guide-row header {
+  align-self: start;
+}
+.service-guide-row header > span {
+  color: var(--brand-green);
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.service-guide-row header .eyebrow {
+  margin-bottom: 10px;
+}
+.brand-main .service-guide-row h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.service-guide-row > div > p,
+.service-guide-row li {
+  color: #4f5c4b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.service-guide-row > div > * + * {
+  margin-top: 18px;
+}
+.service-checks,
+.service-steps {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.service-checks li,
+.service-steps li {
+  padding-left: 34px;
+  position: relative;
+}
+.service-checks li::before {
+  background: var(--brand-green);
+  border-radius: 50%;
+  content: "";
+  height: 9px;
+  left: 6px;
+  position: absolute;
+  top: 0.68em;
+  width: 9px;
+}
+.service-steps {
+  counter-reset: service-step;
+}
+.service-steps li {
+  counter-increment: service-step;
+}
+.service-steps li::before {
+  background: var(--brand-ink);
+  border-radius: 50%;
+  color: #fff;
+  content: counter(service-step);
+  font-size: 12px;
+  font-weight: 800;
+  height: 24px;
+  left: 0;
+  line-height: 24px;
+  position: absolute;
+  text-align: center;
+  top: 0.2em;
+  width: 24px;
+}
+.service-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.service-guide-links a {
+  align-items: center;
+  background: var(--brand-soft);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 6px;
+  padding: 10px 16px;
+  transition: background 0.2s;
+}
+.service-guide-links a:hover,
+.service-guide-links a:focus-visible {
+  background: var(--brand-lime);
+}
+
+/* ---------------------------------------------------------------- comparativa */
+.service-compare {
+  padding-bottom: 80px;
+}
+.service-compare-head {
+  margin-bottom: 30px;
+  max-width: 760px;
+}
+.brand-main .service-compare-head h2 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  margin: 8px 0 14px;
+}
+.service-compare-head p:not(.eyebrow) {
+  color: #4f5c4b;
+  font-size: 16px;
+}
+.service-compare table {
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-bottom: 22px;
+  width: 100%;
+}
+.service-compare th,
+.service-compare td {
+  border-bottom: 1px solid var(--brand-line);
+  line-height: 1.5;
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: top;
+}
+.service-compare thead th {
+  color: #5f6c59;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.service-compare tbody th {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.service-compare tr.is-current {
+  background: #eaf6e6;
+}
+.service-compare tr.is-current th {
+  color: #1f6d10;
+}
+
+/* ---------------------------------------------------------------- llamada final */
+.service-contact-cta {
+  align-items: center;
+  background: var(--brand-ink);
+  border-radius: 60px 6px 6px;
+  color: #fff;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  margin-bottom: 80px;
+  padding: 56px 60px;
+}
+.service-contact-cta .eyebrow {
+  color: var(--brand-lime);
+}
+.brand-main .service-contact-cta h2 {
+  color: #fff;
+  font-size: clamp(30px, 3.4vw, 46px);
+  margin: 8px 0 14px;
+}
+.service-contact-cta p:not(.eyebrow) {
+  color: #d3dccf;
+  font-size: 16px;
+}
+.service-contact-actions {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.service-contact-actions .brand-button {
+  gap: 8px;
+}
+.service-contact-actions .text-cta {
+  color: #fff;
+}
+.service-contact-mail {
+  align-items: center;
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 8px;
+}
+.service-contact-mail:hover,
+.service-contact-actions .text-cta:hover {
+  color: var(--brand-lime);
+}
+
+/* ---------------------------------------------------------------- pie con cinco columnas */
+@media (min-width: 861px) {
+  .footer-grid.footer-grid-5 {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .service-guide-row {
+    gap: 22px;
+    grid-template-columns: 1fr;
+    padding-block: 34px;
+  }
+  .service-contact-cta {
+    grid-template-columns: 1fr;
+    padding: 44px 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* La tabla pasa a tarjetas: cada fila es un bloque con sus etiquetas. */
+  .service-compare thead {
+    display: none;
+  }
+  .service-compare table,
+  .service-compare tbody,
+  .service-compare tr,
+  .service-compare th,
+  .service-compare td {
+    display: block;
+    width: 100%;
+  }
+  .service-compare tr {
+    border: 1px solid var(--brand-line);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    padding: 6px 0;
+  }
+  .service-compare th,
+  .service-compare td {
+    border: 0;
+    padding: 8px 16px;
+  }
+  .service-compare tbody th {
+    font-size: 17px;
+    white-space: normal;
+  }
+  .service-compare td::before {
+    color: #5f6c59;
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-guide {
+    padding-block: 10px 50px;
+  }
+  .service-guide-row > div > p,
+  .service-guide-row li {
+    font-size: 15px;
+  }
+  .service-contact-cta {
+    border-radius: 40px 6px 6px;
+    margin-bottom: 60px;
+    padding: 36px 22px;
+  }
+  /* Cinco columnas: «Hablemos» deja de ocupar toda la fila y se queda junto a «Seritene». */
+  .footer-grid.footer-grid-5 > div:last-child {
+    grid-column: auto;
+  }
+}
