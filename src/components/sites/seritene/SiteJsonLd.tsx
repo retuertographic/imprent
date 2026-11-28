@@ -9,7 +9,7 @@ import { hasGoogleRating } from "./GoogleReviews";
  * Sin `openingHoursSpecification` hasta tener el horario del cliente, y sin `aggregateRating` mientras
  * `googleReviews` (content.ts) no tenga valoración media y número de reseñas reales de Google.
  */
-const ORG_ID = `${ORIGIN}/#organization`;
+export const ORG_ID = `${ORIGIN}/#organization`;
 const LOGO_ID = `${ORIGIN}/#logo`;
 
 const canarias = [
