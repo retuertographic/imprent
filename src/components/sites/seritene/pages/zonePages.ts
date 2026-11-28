@@ -79,7 +79,7 @@ export const laLaguna: ZonePageData = {
       links: [
         { label: "Ropa deportiva", href: "/ropa/deporte/" },
         { label: "Medallas personalizadas", href: "/merchandising/medallas-personalizadas/" },
-        { label: "Placas y trofeos", href: "/eventos/placas/" },
+        { label: "Equipaciones deportivas", href: "/equipaciones-deportivas/" },
       ],
     },
     {
@@ -141,7 +141,7 @@ export const santaCruz: ZonePageData = {
       links: [
         { label: "Polos", href: "/ropa/polos/" },
         { label: "Tarjetas de visita", href: "/imprenta/tarjetas-de-visita/" },
-        { label: "Merchandising", href: "/merchandising/" },
+        { label: "Bordado de logo", href: "/bordado/" },
       ],
     },
     {
@@ -150,7 +150,7 @@ export const santaCruz: ZonePageData = {
       links: [
         { label: "Rotulación y cartelería", href: "/rotulacion/" },
         { label: "Lona impresa", href: "/soportes-publicitarios/lona-impresa/" },
-        { label: "Imantados", href: "/soportes-publicitarios/imantado-impreso/" },
+        { label: "Vinilo para escaparates", href: "/vinilo-escaparates/" },
       ],
     },
     {
@@ -233,7 +233,7 @@ export const adeje: ZonePageData = {
       links: [
         { label: "Ropa fullprint", href: "/fullprint/coleccion/ropa/" },
         { label: "Banderas", href: "/soportes-publicitarios/coleccion/banderas/" },
-        { label: "Camisetas fullprint", href: "/fullprint/" },
+        { label: "Equipaciones deportivas", href: "/equipaciones-deportivas/" },
       ],
     },
   ],

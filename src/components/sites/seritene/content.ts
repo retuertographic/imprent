@@ -84,6 +84,13 @@ export const whatsappLinks = {
   idea: wa("Hola Seritene, tengo una idea y me gustaría que me ayudaseis a personalizarla."),
   doubt: wa("Hola Seritene, tengo una duda sobre un pedido personalizado."),
   order: wa("Hola Seritene, me gustaría que me ayudaseis con un pedido personalizado."),
+  /* Páginas de técnicas y servicios (pages/servicePages.ts): mensaje con los datos que pedimos en cada una. */
+  serigrafia: wa("Hola Seritene, quiero presupuesto de serigrafía textil. Prenda: … Unidades y tallas: … Colores del diseño: … Zona del marcaje: …"),
+  bordado: wa("Hola Seritene, quiero bordar mi logo. Prenda: … Unidades y tallas: … Zona del bordado: … Os envío el logo."),
+  dtf: wa("Hola Seritene, quiero personalizar prendas con impresión DTF. Prenda: … Unidades y tallas: … Zona y tamaño del marcaje: …"),
+  rotulacionVehiculos: wa("Hola Seritene, quiero rotular un vehículo. Marca y modelo: … Zonas que quiero rotular: … Os envío fotos de cada lado."),
+  viniloEscaparates: wa("Hola Seritene, quiero un vinilo para el escaparate de mi negocio. Medidas del cristal (ancho × alto): … Quiero poner: …"),
+  equipaciones: wa("Hola Seritene, queremos equipaciones personalizadas para nuestro club o equipo. Deporte: … Prendas: … Número de jugadores: …"),
 };
 
 export type NavCategory = {

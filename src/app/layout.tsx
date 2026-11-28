@@ -12,6 +12,7 @@ import "./styles/seritene/listing-filters.css";
 import "./styles/seritene/work-gallery.css";
 import "./styles/seritene/design-step.css";
 import "./styles/seritene/zones.css";
+import "./styles/seritene/landing.css";
 import { RevealMotion } from "@/components/sites/seritene/RevealMotion";
 import { SiteFooter } from "@/components/sites/seritene/SiteFooter";
 import { SiteHeader } from "@/components/sites/seritene/SiteHeader";
