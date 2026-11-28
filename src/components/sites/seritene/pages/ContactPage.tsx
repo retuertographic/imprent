@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { contact, mapsUrl } from "../content";
+import { SiteLink } from "../SiteLink";
 import { Breadcrumbs, PageIntro } from "./common";
 import { ContactForm } from "./ContactForm";
 
@@ -61,6 +62,9 @@ export function ContactPage() {
             <a className="text-cta" href={mapsUrl} target="_blank" rel="noreferrer">
               Cómo llegar con Google Maps
             </a>
+            <SiteLink className="text-cta" href="/zonas/">
+              ¿Dónde trabajamos?
+            </SiteLink>
           </div>
         </aside>
         <ContactForm />

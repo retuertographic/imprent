@@ -177,6 +177,29 @@ PNG transparente a 300 ppp y envío por WhatsApp/email). Origen: https://seriten
   primeras fotos (primera fila en móvil, donde está el LCP) se cargan sin `lazy` y con `fetchpriority="high"`; con
   más fotos no diferidas, React las precarga todas antes que el CSS y el LCP simulado empeora.
 
+## Páginas por zona (`/zonas/`) — NUEVAS, no existen en producción
+
+Hub `/zonas/` («Personalización textil y publicidad en toda Tenerife y Canarias») y cuatro zonas de Tenerife:
+`/zonas/santa-cruz-de-tenerife/`, `/zonas/la-laguna/`, `/zonas/puerto-de-la-cruz/` (norte: Puerto de la Cruz, Los
+Realejos, La Orotava) y `/zonas/adeje/` (sur: Adeje, Costa Adeje, Arona, Los Cristianos). Las otras islas son una
+sección del hub (envío a Canarias), sin página por isla. Datos en `pages/zonePages.ts`, plantilla en
+`pages/ZonePage.tsx`, rutas en `src/app/zonas/` (`generateStaticParams`, `dynamicParams = false`), estilos en
+`zones.css`. Enlazadas desde el pie («Zonas de servicio»), `/contacto/` («¿Dónde trabajamos?»), el mapa web y entre sí.
+
+- **SEO técnico:** canonical a `https://seritene.com/zonas/<slug>/`; JSON-LD `Service` con `areaServed` (`City`
+  contenida en Tenerife) y `provider` → `/#organization`, `BreadcrumbList` y `FAQPage` solo con las tres preguntas
+  visibles. **No** hay `LocalBusiness` por zona: el único local es el taller de La Orotava.
+- **Solo datos reales:** dirección del taller y email de `content.ts`, envío 6 € / gratis desde 199 € (sin IGIC),
+  formatos de logo y WhatsApp. Sin clientes, cifras, plazos, años ni distancias (no se ha calculado una distancia
+  por carretera fiable). Los perfiles de cliente son generales («servicios habituales para…») y los trabajos reales
+  no se atribuyen a ninguna zona. **Antes de publicar en producción, que el cliente confirme:** el envío de 6 € para
+  todas las islas, la recogida en taller sin horario publicado y la posibilidad de enseñar muestras en el taller.
+- **Política anti-doorway:** no añadir zonas copiando otra y cambiando el nombre. Una zona nueva solo si hay demanda
+  real y contenido propio (perfiles, servicios enlazados, consejo y respuestas distintos), con **al menos un 60 % de
+  texto diferente** frente a cada zona existente (medido con 4-gramas de palabras del texto visible de `<main>`; con las
+  cuatro actuales el mínimo es ~74 % con todo el `<main>` y ~84 % sin el bloque de trabajos ni el cuadro de datos
+  comunes). Si una zona no da para eso, va como mención en el hub, no como página.
+
 ## Fichas de producto (Stamina, Roly, JHK)
 
 Las tres marcas usan el mismo componente de producción (`ShopProduct`, chunk `shop-product`), portado en

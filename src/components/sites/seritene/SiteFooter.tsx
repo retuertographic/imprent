@@ -23,6 +23,7 @@ const company: [string, string][] = [
   ["Nuestros valores", "/nuestros-valores/"],
   ["Catálogos", "/catalogos/"],
   ["Ideas y guías", "/blog/"],
+  ["Zonas de servicio", "/zonas/"],
   ["Contacto", "/contacto/"],
 ];
 

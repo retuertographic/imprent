@@ -131,6 +131,11 @@ export const LOCAL_ROUTES = new Set<string>([
   "/soportes-publicitarios/vela/",
   "/textil-personalizado/",
   "/trabajos/",
+  "/zonas/",
+  "/zonas/adeje/",
+  "/zonas/la-laguna/",
+  "/zonas/puerto-de-la-cruz/",
+  "/zonas/santa-cruz-de-tenerife/",
 ]);
 
 const normalize = (path: string) => {
