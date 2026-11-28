@@ -2,7 +2,9 @@
  * Convierte los registros de la API de búsqueda en el índice compacto que se publica
  * (public/sites/seritene/shop-data/search-index.json). Usa las mismas funciones que el
  * navegador (src/components/sites/seritene/shop/searchIndex.ts, cargado con jiti) y añade las
- * pistas de público de los modelos de ropa (scripts/lib/search-hints.mjs).
+ * pistas de público de los modelos de ropa (scripts/lib/search-hints.mjs) y los apartados que solo existen
+ * en esta web (páginas nuevas de técnicas y servicios: `newServicePages` de pages/servicePages.ts), que la
+ * API de producción no puede devolver.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,6 +15,7 @@ import { audienceHints } from "./search-hints.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const jiti = createJiti(import.meta.url);
 const { compactRecord, expandRecord } = await jiti.import(join(ROOT, "src/components/sites/seritene/shop/searchIndex.ts"));
+const { newServicePages } = await jiti.import(join(ROOT, "src/components/sites/seritene/pages/servicePages.ts"));
 
 const ORIGIN = "https://seritene.com";
 const FIELDS = ["kind", "name", "path", "image", "description", "brand", "keywords", "code", "audience"];
@@ -25,6 +28,36 @@ function checkedCompact(record) {
     if (back[field] !== record[field]) throw new Error(`${record.id}: «${field}» no se reconstruye (${back[field]} ≠ ${record[field]})`);
   }
   return compact;
+}
+
+/**
+ * Registros de las páginas de servicio propias de esta web, con la misma forma que los de la API
+ * (apartado «SERVICIO»: nombre = H1 o `searchName`, descripción = meta descripción, palabras clave =
+ * etiquetas, títulos de sus bloques y `searchKeywords`). Si algún día la API las devuelve, mandan estas.
+ */
+export function localPageRecords() {
+  return newServicePages.map((page) =>
+    checkedCompact({
+      id: `page:${page.path}`,
+      kind: "page",
+      name: page.searchName ?? page.h1,
+      path: page.path,
+      image: "",
+      description: page.metaDescription,
+      detail: "",
+      brand: "SERVICIO",
+      keywords: [...page.tags, ...(page.sections ?? []).map((s) => s.title), page.searchKeywords ?? ""].join(" ").trim(),
+      code: "",
+      audience: "",
+    }),
+  );
+}
+
+/** Añade (o sustituye por id) los apartados propios al final del índice. */
+function withLocalPages(records) {
+  const local = localPageRecords();
+  const ids = new Set(local.map((r) => r[0]));
+  return [...records.filter((r) => !ids.has(r[0])), ...local];
 }
 
 /**
@@ -63,12 +96,15 @@ export function buildIndex(raw, root) {
       audience: hints.get(item.id) || "",
     });
   });
-  return { index: { version: 2, records }, missingImages: [...missingImages].sort() };
+  return { index: { version: 2, records: withLocalPages(records) }, missingImages: [...missingImages].sort() };
 }
 
-/** Recalcula las pistas de público de un índice ya publicado (sin volver a consultar la API). */
+/**
+ * Recalcula las pistas de público de un índice ya publicado (sin volver a consultar la API) y actualiza
+ * los apartados propios de esta web.
+ */
 export function refreshHints(index, root) {
   const hints = audienceHints(root);
   const records = index.records.map((compact) => checkedCompact({ ...expandRecord(compact), audience: hints.get(compact[0]) || "" }));
-  return { version: 2, records };
+  return { version: 2, records: withLocalPages(records) };
 }

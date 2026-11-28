@@ -63,6 +63,13 @@ export const siteMapLinks: [href: string, label: string][] = [
   ["/imprenta/", "Imprenta y tarjetas de visita en Tenerife"],
   ["/ropa/laboral/", "Ropa laboral personalizada en Tenerife"],
   ["/banderas-rollups/", "Soportes publicitarios personalizados en Tenerife"],
+  // Páginas nuevas de técnicas y servicios (aún no están en seritene.com).
+  ["/serigrafia/", "Serigrafía textil en Tenerife"],
+  ["/bordado/", "Bordado personalizado en Tenerife"],
+  ["/dtf/", "Impresión DTF en Tenerife"],
+  ["/rotulacion-vehiculos/", "Rotulación de vehículos y furgonetas en Tenerife"],
+  ["/vinilo-escaparates/", "Vinilo para escaparates en Tenerife"],
+  ["/equipaciones-deportivas/", "Equipaciones deportivas personalizadas en Tenerife"],
   ["/servicios/", "Servicios"],
   ["/productos/", "Productos y configurador"],
   ["/catalogos/", "Catálogos"],

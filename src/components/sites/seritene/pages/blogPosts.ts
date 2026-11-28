@@ -50,6 +50,10 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Camiseta ESSENTIAL fullprint",
           href: "/fullprint/camisetas/"
+        },
+        {
+          label: "Equipaciones deportivas personalizadas",
+          href: "/equipaciones-deportivas/"
         }
       ]
     }
@@ -92,6 +96,10 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Comparar técnicas textiles",
           href: "/blog/dtf-serigrafia-bordado/"
+        },
+        {
+          label: "Impresión DTF en prendas",
+          href: "/dtf/"
         }
       ]
     }
@@ -134,6 +142,10 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Camisetas para personalizar",
           href: "/ropa/camisetas/"
+        },
+        {
+          label: "Serigrafía textil: pide presupuesto",
+          href: "/serigrafia/"
         }
       ]
     }
@@ -214,6 +226,14 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Técnicas de personalización textil",
           href: "/textil-personalizado/"
+        },
+        {
+          label: "Serigrafía textil",
+          href: "/serigrafia/"
+        },
+        {
+          label: "Impresión DTF en prendas",
+          href: "/dtf/"
         }
       ]
     }
@@ -260,6 +280,18 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Fullprint",
           href: "/fullprint/"
+        },
+        {
+          label: "Serigrafía textil",
+          href: "/serigrafia/"
+        },
+        {
+          label: "Bordado personalizado",
+          href: "/bordado/"
+        },
+        {
+          label: "Impresión DTF en prendas",
+          href: "/dtf/"
         }
       ]
     }

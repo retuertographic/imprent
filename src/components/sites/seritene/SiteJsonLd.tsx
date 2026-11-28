@@ -1,5 +1,6 @@
 import { ORIGIN, contact, googleReviews, mapsUrl } from "./content";
 import { hasGoogleRating } from "./GoogleReviews";
+import { newServicePages } from "./pages/servicePages";
 
 /**
  * Grafo JSON-LD de todo el sitio (LocalBusiness + logo + WebSite + servicios), copia del que publica
@@ -58,6 +59,8 @@ const services: [path: string, name: string, description: string][] = [
     "Soportes publicitarios personalizados en Tenerife",
     "Banderas y roll-ups personalizados para tu negocio, feria o evento en Tenerife y Canarias. Tu diseño, en un soporte que se hace notar.",
   ],
+  // Páginas de técnicas y servicios nuevas (no existen aún en producción): nombre = H1, descripción = meta.
+  ...newServicePages.map((page): [string, string, string] => [page.path, page.h1, page.metaDescription]),
 ];
 
 const serviceId = (path: string) => `${ORIGIN}${path}#service`;

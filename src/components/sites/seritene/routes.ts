@@ -16,12 +16,15 @@ export const LOCAL_ROUTES = new Set<string>([
   "/blog/fullprint-tenerife/",
   "/blog/preparar-pedido-personalizado/",
   "/blog/serigrafia-tenerife/",
+  "/bordado/",
   "/carrito/",
   "/catalogos/",
   "/contacto/",
   "/diseno-grafico/",
   "/dtf-x-metros/",
+  "/dtf/",
   "/encuentra-tu-producto/",
+  "/equipaciones-deportivas/",
   "/eventos/",
   "/eventos/abanicos/",
   "/eventos/placas/",
@@ -104,7 +107,9 @@ export const LOCAL_ROUTES = new Set<string>([
   "/ropa/pantalones/",
   "/ropa/polos/",
   "/ropa/sudaderas/",
+  "/rotulacion-vehiculos/",
   "/rotulacion/",
+  "/serigrafia/",
   "/servicios/",
   "/sobre-nosotros/",
   "/soportes-publicitarios/",
@@ -131,6 +136,7 @@ export const LOCAL_ROUTES = new Set<string>([
   "/soportes-publicitarios/vela/",
   "/textil-personalizado/",
   "/trabajos/",
+  "/vinilo-escaparates/",
 ]);
 
 const normalize = (path: string) => {

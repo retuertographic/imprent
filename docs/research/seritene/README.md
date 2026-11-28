@@ -16,6 +16,7 @@ La lista exacta está en `src/components/sites/seritene/routes.ts` (`LOCAL_ROUTE
 | Fichas de producto | `/producto/stamina/<id>/` (1.584 modelos Stamina), `/producto/roly/<id>/` (407), `/producto/jhk/<código>/` (12) | `src/app/producto/{stamina,roly,jhk}/[id]/`, `src/components/sites/seritene/merch/` (datos en `merch/data/<marca>/`, tarifas y stock del día en `public/sites/seritene/shop-data/merch-pricing.json` y `roly-pricing.json`; fotos de JHK en `public/sites/seritene/images/jhk/`) |
 | Fullprint | portada, 6 colecciones, 30 modelos | `src/components/sites/seritene/fullprint/` |
 | Soportes y eventos | `/soportes-publicitarios/*`, `/eventos/*`, medallas | `src/components/sites/seritene/soportes/`, `eventos/` |
+| Técnicas y servicios (**nuevas, no están en producción**) | `/serigrafia/`, `/bordado/`, `/dtf/`, `/rotulacion-vehiculos/`, `/vinilo-escaparates/`, `/equipaciones-deportivas/` | `pages/servicePages.ts` (`newServicePages`) + `pages/ServicePage.tsx` |
 
 Enlaces: `SiteLink` usa la ruta local si está en `LOCAL_ROUTES`; si no, la de seritene.com.
 Cada página mantiene su `canonical` hacia seritene.com.
@@ -176,6 +177,31 @@ PNG transparente a 300 ppp y envío por WhatsApp/email). Origen: https://seriten
   conservan porque `soportes/areaPricing.ts` los usa como miniatura del carrito. En los listados de productos, las dos
   primeras fotos (primera fila en móvil, donde está el LCP) se cargan sin `lazy` y con `fetchpriority="high"`; con
   más fotos no diferidas, React las precarga todas antes que el CSS y el LCP simulado empeora.
+
+## Páginas nuevas de técnicas y servicios (no existen en producción)
+
+Seis páginas creadas en el clon, una por búsqueda local: `/serigrafia/`, `/bordado/`, `/dtf/`, `/rotulacion-vehiculos/`,
+`/vinilo-escaparates/` y `/equipaciones-deportivas/`. Datos en `pages/servicePages.ts` (`newServicePages`) con la
+plantilla `ServicePage` ampliada: bloques de guía visibles (`sections`), comparativa (`comparison`), llamada final con
+WhatsApp y correo prellenados (`cta`, mensajes en `whatsappLinks` de `content.ts`) y JSON-LD propio (`schema`:
+`BreadcrumbList` + `FAQPage` solo con las preguntas visibles). El nodo `Service` de cada una entra en el grafo global
+(`SiteJsonLd`, `hasOfferCatalog`). El contenido sale del propio sitio (guías del blog, `/rotulacion/`, FAQ, marcaje DTF
+de las fichas, tejidos fullprint, imantado impreso); sin precios, plazos ni mínimos que el sitio no diga. Enlaces:
+mapa web, `/servicios/`, columna «Técnicas y servicios» del pie, `related` de `/textil-personalizado/` y `/rotulacion/`
+y artículos del blog relacionados. En el buscador entran como apartado «SERVICIO» desde
+`scripts/lib/search-index-build.mjs` (`localPageRecords`; `node scripts/refresh-search-hints.mjs` las actualiza sin red).
+
+**Al publicarlas en seritene.com hay que:**
+- Crear las seis rutas en producción con el mismo contenido y canonical, y añadirlas al `sitemap.xml`.
+- Añadirlas al índice de `/api/search` (hoy solo existen en el índice estático del clon).
+- Vigilar la canibalización con el blog: `/serigrafia/` y `/blog/serigrafia-tenerife/` comparten palabra clave
+  («Serigrafía textil en Tenerife»); igual `/dtf/`, `/serigrafia/` y `/bordado/` con `/blog/dtf-serigrafia-bordado/`,
+  y `/equipaciones-deportivas/` con `/fullprint/` y `/blog/fullprint-tenerife/`. Las páginas de servicio son la
+  versión comercial (presupuesto) y enlazan a las guías como lectura; si en Search Console una guía compite por la
+  consulta comercial, cambiar el título de la guía hacia lo informativo («cómo funciona…») antes que fusionar.
+  `/dtf/` (prendas personalizadas) y `/dtf-x-metros/` (transfers por metros) se enlazan entre sí y explican la
+  diferencia; comprobar que no se pisan en «dtf tenerife».
+- Confirmar con el cliente las afirmaciones marcadas en el informe (colocación de vinilos, bordado, transfers).
 
 ## Fichas de producto (Stamina, Roly, JHK)
 
