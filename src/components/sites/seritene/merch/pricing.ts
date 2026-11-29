@@ -397,6 +397,13 @@ function techSize(text: string) {
   return /\b(?:altavoz|bateria|power\s?bank|cargador|raton|reloj|estacion)\b/.test(t) ? "A2" : "A1";
 }
 
+/** Tamaños que ofrece la ficha para un marcaje (el primero es el más pequeño y barato). */
+export function markSizes(m: Marking, kind: string): string[] {
+  if (m.technique === "DTF UV") return [m.size];
+  if (/manga|pecho (izquierdo|derecho)|frontal/i.test(m.position) && kind === "gorra") return ["A6"];
+  return /manga/i.test(m.position) ? ["A6", "A5"] : ["A6", "A5", "A4", "A3"];
+}
+
 /** Marcajes concretos de una zona (las zonas dobles cuentan como dos marcajes). */
 export function choiceMarks(c: MarkChoice): Marking[] {
   const positions: Record<string, string[]> = {

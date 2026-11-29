@@ -5,9 +5,9 @@ import { formatFrom, homeCategories } from "./homeCategories";
 import { SiteLink } from "./SiteLink";
 
 /**
- * Primera pantalla de la portada (componente de servidor: los precios «desde» se calculan al generar el
- * sitio en `homeCategories.ts`). En 390×844 y 1440×900 se ve qué hace Seritene (H1 y subtítulo), las
- * categorías con su precio «desde», cómo se pide y la franja de garantías.
+ * Primera pantalla de la portada (componente de servidor: los importes «Pedido desde» se calculan al generar
+ * el sitio en `homeCategories.ts`). En 390×844 y 1440×900 se ve qué hace Seritene (H1 y subtítulo), las
+ * categorías con el importe de su pedido más pequeño, cómo se pide y la franja de garantías.
  *
  * Imágenes: el LCP es el H1 (texto), así que ninguna lleva `fetchpriority="high"`. Las cuatro primeras
  * tarjetas cargan sin diferir (la primera fila en escritorio, las dos primeras filas en móvil); el resto,
@@ -69,7 +69,7 @@ export function HomeHero() {
 
         <div className="home-offer-cats" data-measure="categories">
           <h2 className="home-offer-label">
-            Elige categoría <span>Precios por unidad, sin IGIC</span>
+            Elige categoría <span>Importes sin IGIC ni envío</span>
           </h2>
           <ul>
             {homeCategories.map((category, i) => (
@@ -99,7 +99,12 @@ export function HomeHero() {
                     <span className="home-cat-desc">{category.text}</span>
                     {category.fromCents !== null ? (
                       <span className="home-cat-price">
-                        desde <b>{formatFrom(category.fromCents)}</b>
+                        Pedido desde <b>{formatFrom(category.fromCents)}</b>
+                        {category.fromLabel ? (
+                          <span className="home-cat-unit" title={category.fromLabel}>
+                            {category.fromLabel}
+                          </span>
+                        ) : null}
                       </span>
                     ) : (
                       <span className="home-cat-price is-quote">Consultar precio</span>
@@ -129,8 +134,8 @@ export function HomeHero() {
         </div>
 
         <p className="home-offer-note">
-          «Desde»: el precio por unidad más bajo de cada catálogo, sin IGIC. Varía según la cantidad; en ropa y
-          merchandising, sin marcaje.
+          «Pedido desde»: el importe del pedido más pequeño que puedes hacer en cada catálogo (la cantidad mínima
+          de su producto más económico), sin IGIC ni envío; en ropa y merchandising, con un marcaje incluido.
         </p>
       </div>
     </section>
