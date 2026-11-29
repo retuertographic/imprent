@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 // Se importan por separado para que el plugin de Tailwind no los reprocese.
 import "./styles/seritene/base.css";
 import "./styles/seritene/site-shell.css";
+import "./styles/seritene/mega-menu.css";
 import "./styles/seritene/contact-extras.css";
 import "./styles/seritene/ux-improvements.css";
 import "./styles/seritene/a11y-fixes.css";
