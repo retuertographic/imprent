@@ -4,7 +4,6 @@ import {
   Building2,
   Check,
   Gift,
-  MapPin,
   MessageCircle,
   PartyPopper,
   Play,
@@ -14,7 +13,7 @@ import {
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react";
-import { asset, contact, faqs, proofs, reels, services, whatsappLinks } from "./content";
+import { asset, contact, faqs, proofs, reels, whatsappLinks } from "./content";
 import { SiteLink } from "./SiteLink";
 
 function InstagramIcon({ size }: { size: number }) {
@@ -28,113 +27,6 @@ function InstagramIcon({ size }: { size: number }) {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-export function ServicesSection() {
-  return (
-    <section className="edit-section edit-services" id="que-hacemos" aria-labelledby="services-title">
-      <div className="edit-wrap">
-        <div className="edit-section-head">
-          <p className="edit-eyebrow" data-enter>
-            ELIGE DÓNDE DEJAR HUELLA
-          </p>
-          <h2 id="services-title" data-enter data-delay="50">
-            Descubre todo lo que
-            <br />
-            <em>podemos personalizar.</em>
-          </h2>
-          <p className="edit-lead" data-enter data-delay="100">
-            Textil es lo nuestro. Personalizarlo todo, también.
-          </p>
-        </div>
-        <div className="edit-service-grid">
-          {services.map((service, i) => {
-            const src = asset(`/optimized/${service.image}-720.webp`);
-            return (
-              <SiteLink
-                key={service.name}
-                href={service.href}
-                className={`edit-service edit-service-${i}`}
-                data-enter
-                data-delay={String((i % 3) * 90)}
-              >
-                <span className="edit-service-index">{pad(i + 1)}</span>
-                {service.label && <span className="edit-service-label">{service.label}</span>}
-                <div className="edit-service-art" data-scrub="product">
-                  <img
-                    src={src}
-                    srcSet={`${asset(`/optimized/${service.image}-360.webp`)} 360w, ${src} 720w`}
-                    sizes="(max-width:600px) 44vw, 30vw"
-                    alt=""
-                    width={300}
-                    height={340}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="edit-service-name">
-                  <h3>{service.name}</h3>
-                  <Plus size={17} />
-                </div>
-                <p>{service.text}</p>
-              </SiteLink>
-            );
-          })}
-        </div>
-        <p className="edit-local-line" data-enter>
-          <MapPin size={14} />
-          Serigrafía y sublimación en Tenerife. Personalización para toda Canarias.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function BrandSection() {
-  const src = asset("/optimized/mockup-merchandising-720.webp");
-  return (
-    <section className="edit-brand" id="como-pedir" aria-labelledby="brand-message-title">
-      <div className="edit-wrap edit-brand-layout">
-        <div className="edit-brand-copy" data-enter>
-          <p className="edit-eyebrow">TU IDEA, PASO A PASO</p>
-          <h2 id="brand-message-title">
-            De tu idea
-            <br />a <em>tus manos.</em>
-          </h2>
-          <div className="edit-actions">
-            <SiteLink className="edit-button" href={"/productos/"}>
-              <Search size={18} />
-              Elige tu producto
-            </SiteLink>
-            <a className="edit-text-link" href={whatsappLinks.idea} target="_blank" rel="noopener noreferrer">
-              Tengo una idea
-              <MessageCircle size={18} />
-            </a>
-          </div>
-        </div>
-        <div className="edit-brand-art" data-enter data-direction="right">
-          <div data-scrub="hero-object">
-            <img
-              src={src}
-              srcSet={`${asset("/optimized/mockup-merchandising-360.webp")} 360w, ${src} 720w`}
-              sizes="(max-width:600px) 90vw, 42vw"
-              alt="Bolsa de Seritene: tu logo hasta en la sopa"
-              width={500}
-              height={580}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <span className="edit-brand-sticker">
-            <Asterisk size={34} />
-            CERO
-            <br />
-            ABURRIMIENTO
-          </span>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function ConfidenceSection() {
   return (

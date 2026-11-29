@@ -187,10 +187,28 @@ export const googleReviews: {
   reviews: [],
 };
 
-/** Pruebas de confianza de la portada (bloque compacto tras la caja animada): las cuatro primeras de `proofs`. */
-export const homeTrustProofs = proofs.slice(0, 4);
-/** Fotos de la tira de trabajos de la portada (ids de `projects`, una por categoría y alguna más). */
-export const homeTrustWorks = ["09", "16", "01", "12", "07", "15"];
+/**
+ * Franja de garantías de la primera pantalla de la portada (`HomeHero`). Solo datos reales del sitio:
+ * producción propia y años de oficio (`proofs` y la sección de confianza: «Fabricando ideas desde 1991»),
+ * envío de la web (6 €, gratis desde 199 €; `shop/order.ts`, `soportes/order.ts`) y recogida en el taller.
+ */
+export const homeHeroProofs = [
+  { title: "Producción propia", text: "en nuestro taller de La Orotava" },
+  { title: "+35 años de oficio", text: "y asesoramiento personalizado" },
+  { title: "Envío 6 €, gratis desde 199 €", text: "(importes sin IGIC)" },
+  { title: "Recogida en el taller", text: "en La Orotava, Tenerife" },
+];
+
+/**
+ * «Cómo se pide» en la primera pantalla de la portada: los pasos de `orderSteps` (la línea de tiempo de fichas
+ * y carrito) en cuatro, juntando «Confirmas y pagas» y «Producimos».
+ */
+export const homeOrderSteps = [
+  orderSteps[0],
+  orderSteps[1],
+  { title: "Confirmas y producimos", text: `${orderSteps[2].text} ${orderSteps[3].text}` },
+  orderSteps[4],
+];
 
 export const reels = [
   { id: "Dc3a3mKKL6B", title: "Equipaciones a tu manera", alt: "Portada del reel de Seritene sobre equipaciones deportivas personalizadas." },
