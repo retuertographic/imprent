@@ -36,14 +36,19 @@ Son una foto del sitio en noviembre de 2026: si el cliente cambia precios o prod
 
 1. `SiteHeader` — cabecera fija con megamenús (Ropa, Merchandising), buscador desplegable, menú "más"
    (incluye *Pausar animaciones*, que pone `motion-paused` en `<html>`) y menú móvil.
-2. `UnboxHero` — sección sticky de 1800 px: al hacer scroll, 6 productos salen de la caja negra
-   (lógica de posición portada del sitio original), titular rotativo cada 4,5 s y cinta animada.
-3. `HomeMotion` envuelve el resto: `[data-enter]` (aparición) y `[data-scrub]` (`--scrub` −1…1).
-   - `ServicesSection` (6 tarjetas), `BrandSection` (verde), `HomeProjects` (carrusel 3D, autoplay
-     2,5 s + lightbox de 20 trabajos con Base UI Dialog), `ConfidenceSection` (+35 años),
-     `AudiencesSection`, `SocialSection` (4 reels), `HomeTeam` (baraja de 10 personas, autoplay 1,8 s),
-     `HelpSection` (FAQ en `<details>`), `FinalSection`.
-4. `SiteFooter` + botones flotantes de WhatsApp y Seribot.
+2. `HomeMotion` envuelve toda la portada: `[data-enter]` (aparición) y `[data-scrub]` (`--scrub` −1…1).
+   - `HomeHero` (primera pantalla, componente de servidor; estilos en `home-v2.css`): H1 con la propuesta de
+     valor, buscador, «Ver catálogo» / WhatsApp, franja de garantías (`homeHeroProofs`), 8 categorías con
+     precio «desde» calculado en el build (`homeCategories.ts`, a partir de los datos de cada catálogo) y
+     «Cómo se pide» en 4 pasos (`homeOrderSteps`, derivados de `orderSteps`).
+   - `HomeProjects` (carrusel 3D, autoplay 2,5 s + lightbox de 20 trabajos con Base UI Dialog),
+     `ConfidenceSection` (+35 años), `AudiencesSection`, `SocialSection` (4 reels), `HomeTeam` (baraja de
+     10 personas, autoplay 1,8 s), `HelpSection` (FAQ en `<details>`).
+   - `UnboxHero` — cierre de marca: sección sticky (165svh, 155svh en móvil) en la que 6 productos salen de
+     la caja negra al hacer scroll (lógica de posición portada del sitio original), titular rotativo (H2)
+     cada 4,5 s y cinta animada. Con movimiento reducido se muestra abierta y sin recorrido.
+   - `FinalSection` («¿Lo hacemos tuyo?»).
+3. `SiteFooter` + botones flotantes de WhatsApp y Seribot.
 
 ## Estilos
 

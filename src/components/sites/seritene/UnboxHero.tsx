@@ -2,8 +2,8 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { Search, Plus } from "lucide-react";
-import { BASE_PATH, asset } from "./content";
+import { Plus } from "lucide-react";
+import { asset } from "./content";
 import { SiteLink } from "./SiteLink";
 
 type UnboxProduct = {
@@ -86,6 +86,11 @@ function desktopPose(opts: {
   return { x, y, scale, rotation, layer: opts.opened > 0.55 ? 6 : 2, spread };
 }
 
+/**
+ * La caja de Seritene que se abre al deslizar y saca los productos (identidad del sitio). En la portada es el
+ * cierre de marca, justo antes de «¿Lo hacemos tuyo?»: la propuesta de valor, el buscador y el H1 están en
+ * `HomeHero`. Con movimiento reducido (o pausado) se muestra abierta y sin recorrido de scroll.
+ */
 export function UnboxHero() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -292,7 +297,7 @@ export function UnboxHero() {
   );
 
   return (
-    <section ref={sectionRef} className="unbox-section" aria-label="Textil y merchandising personalizados en Tenerife">
+    <section ref={sectionRef} className="unbox-section" aria-labelledby="unbox-title">
       <noscript>
         <style>{".unbox-product{opacity:1!important;pointer-events:auto!important}"}</style>
       </noscript>
@@ -302,33 +307,15 @@ export function UnboxHero() {
             SERITENE® · FÁBRICA DE IDEAS
             <span className="hero-topic">Textil personalizado y merchandising en Tenerife</span>
           </p>
-          <h1>
-            <span className="sr-only">Textil y merchandising personalizados en Tenerife.</span>
+          <h2 id="unbox-title">
+            <span className="sr-only">Saca tu marca: textil y merchandising con tu logo.</span>
             <span className="unbox-changing-title" aria-hidden="true">
               <span>{titles[0][0]}</span>
               <em>{titles[0][1]}</em>
             </span>
-          </h1>
-          <form className="unbox-main-search" role="search" action={`${BASE_PATH}/productos/`}>
-            <label className="sr-only" htmlFor="hero-search">
-              Busca lo que necesitas: productos, servicios y apartados
-            </label>
-            <input
-              id="hero-search"
-              type="search"
-              required
-              minLength={2}
-              maxLength={100}
-              placeholder="Busca lo que necesitas"
-              autoComplete="off"
-              name="q"
-            />
-            <button type="submit" aria-label="Buscar en toda la web">
-              <Search size={20} />
-            </button>
-          </form>
+          </h2>
           <SiteLink className="unbox-catalog-shortcut" href={"/productos/"}>
-            Prefiero explorar el catálogo
+            Ver el catálogo completo
           </SiteLink>
         </div>
         <div className="unbox-scene">
@@ -346,7 +333,8 @@ export function UnboxHero() {
             alt="Caja Seritene de la que salen productos personalizados al deslizar"
             width={1254}
             height={1254}
-            fetchPriority="high"
+            loading="lazy"
+            decoding="async"
           />
           {products.map((product, i) => {
             const src = asset(`/optimized/${product.image}-720.webp`);
@@ -390,7 +378,7 @@ export function UnboxHero() {
               </SiteLink>
             );
           })}
-          <img className="unbox-box unbox-box-front" src={box} srcSet={boxSrcSet} sizes="(max-width:600px) 98vw, 46vw" alt="" aria-hidden="true" width={1254} height={1254} />
+          <img className="unbox-box unbox-box-front" src={box} srcSet={boxSrcSet} sizes="(max-width:600px) 98vw, 46vw" alt="" aria-hidden="true" width={1254} height={1254} loading="lazy" decoding="async" />
           <div className="unbox-box-message">
             <span>Aquí dentro se esconden</span>
             <strong>tus futuros</strong>
