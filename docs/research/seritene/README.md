@@ -42,11 +42,13 @@ Son una foto del sitio en noviembre de 2026: si el cliente cambia precios o prod
      «Pedido desde X €» calculado en el build (`homeCategories.ts`, a partir de los datos de cada catálogo) y
      «Cómo se pide» en 4 pasos (`homeOrderSteps`, derivados de `orderSteps`).
      «Pedido desde» es el importe total del pedido más pequeño de la categoría (cantidad mínima × precio por
-     unidad en esa cantidad, el mínimo de todos sus productos; sin IGIC ni envío; ropa y merchandising sin
-     marcaje), con debajo de qué sale (`fromLabel`: «250 pulseras», «1 roll-up»). Antes era el precio por
-     unidad más bajo (tramo de máximo volumen: 0,03 € de un lápiz en 5.000 uds., 0,28 € del vaso en 10.000),
-     que parecía reclamo. Ropa y merchandising usan `minimumOrder` (`merch/productJsonLd.ts`: el cálculo de la
-     ficha con la tarifa del día y el mínimo/múltiplo del embalaje de cada talla y color); fullprint, el primer
+     unidad en esa cantidad, el mínimo de todos sus productos; sin IGIC ni envío; ropa y merchandising con un
+     marcaje incluido), con debajo de qué sale (`fromLabel`: «1 camiseta con logo DTF A6», «250 pulseras»).
+     Antes era el precio por unidad más bajo (tramo de máximo volumen: 0,03 € de un lápiz en 5.000 uds., 0,28 €
+     del vaso en 10.000), que parecía reclamo. Ropa y merchandising usan `minimumMarkedOrder`
+     (`merch/productJsonLd.ts`: el «Total del pedido» de la ficha con la tarifa del día, el mínimo/múltiplo del
+     embalaje de cada talla y color y el marcaje más barato que ofrece la ficha —DTF A6 o el logo DTF UV—; sin
+     marcaje calculable, el producto no cuenta); fullprint, el primer
      tramo con `calculatePrice`; imprenta, `printQuote` en la cantidad más pequeña con tarifa; soportes, el
      precio de 1 unidad de las tarjetas «Desde» (las calculadoras por m² admiten medidas desde 1 cm: no hay un
      pedido mínimo fiable); eventos, la tabla de precios de cada ficha (cantidad más pequeña con precio × su

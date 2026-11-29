@@ -135,7 +135,7 @@ export function HomeHero() {
 
         <p className="home-offer-note">
           «Pedido desde»: el importe del pedido más pequeño que puedes hacer en cada catálogo (la cantidad mínima
-          de su producto más económico), sin IGIC ni envío; en ropa y merchandising, sin marcaje.
+          de su producto más económico), sin IGIC ni envío; en ropa y merchandising, con un marcaje incluido.
         </p>
       </div>
     </section>

@@ -21,7 +21,7 @@ import { ORIGIN } from "../content";
 import { SHIPPING } from "../soportes/order";
 import type { ModelPricing } from "./loadPricing";
 import { withModelPricing } from "./order";
-import { quoteOrder } from "./pricing";
+import { markGroups, markSizes, markingOptions, quoteOrder, type Marking } from "./pricing";
 import { brandLabel, productHeading, productKind, productTitle } from "./productSeo";
 import type { Brand, MerchPageData, MerchPricingFile, MerchProduct, MerchVariant } from "./types";
 
@@ -71,18 +71,31 @@ function entryPrice(product: MerchProduct, v: MerchVariant): { cents: number; qu
 }
 
 /**
- * Pedido más pequeño del modelo (sin marcaje, sin IGIC ni envío): de las variantes con precio, la de menor
- * importe en su cantidad mínima (`cents` = unitario × cantidad, el «Total» que da la ficha con esa cantidad).
- * Usa la tarifa del día como `productOffer`; null si ninguna variante tiene precio calculable.
+ * Pedido más pequeño del modelo con un marcaje (sin IGIC ni envío), como lo calcula la ficha al añadirlo: para
+ * cada variante con precio, su cantidad mínima (mínimo y múltiplo del embalaje) con el marcaje más barato que
+ * ofrece la ficha (cada zona de `markingOptions` en su tamaño más pequeño, `markSizes`); `totalCents` es el
+ * «Total del pedido» de `quoteOrder` (producto + marcaje). Usa la tarifa del día como `productOffer`; null si
+ * ninguna variante tiene precio o el artículo no tiene marcaje calculable («Lo quiero con mi logo»).
  */
-export function minimumOrder(data: MerchPageData): { totalCents: number; quantity: number } | null {
+export function minimumMarkedOrder(data: MerchPageData): { totalCents: number; quantity: number; mark: Marking } | null {
   const p = withModelPricing(data.product, modelPricing(data.brand, data.id).pricing);
-  let best: { totalCents: number; quantity: number } | null = null;
+  const options = markingOptions(p);
+  const marks = markGroups(options)
+    .flatMap((g) => g.zones)
+    .map((zone) => ({ ...zone, size: markSizes(zone, options.kind)[0] ?? zone.size }));
+  let best: { totalCents: number; quantity: number; mark: Marking } | null = null;
   for (const v of p.variants) {
-    const price = entryPrice(p, v);
-    if (!price) continue;
-    const totalCents = price.cents * price.quantity;
-    if (!best || totalCents < best.totalCents) best = { totalCents, quantity: price.quantity };
+    const quantity = entryPrice(p, v)?.quantity;
+    if (!quantity) continue;
+    for (const mark of marks) {
+      try {
+        const quote = quoteOrder(p, [{ sku: v.sku, quantity }], [mark]);
+        const total = quote.issues.length ? null : quote.totalCents;
+        if (total != null && (!best || total < best.totalCents)) best = { totalCents: total, quantity, mark };
+      } catch {
+        // Cantidad no válida para esta variante: no cuenta.
+      }
+    }
   }
   return best;
 }

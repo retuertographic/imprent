@@ -11,7 +11,7 @@ import { ProductDelivery } from "../soportes/ProductDelivery";
 import { Input, NativeSelect, NativeSelectOption } from "../soportes/form-controls";
 import { hasDailyPricing, loadModelPricing, type ModelPricing } from "./loadPricing";
 import { merchOrder, OVER_STOCK, stockStatus, withModelPricing } from "./order";
-import { MARK_SIZES, choiceMarks, markGroups, markingOptions, productSummary, volumeTiers, type Marking } from "./pricing";
+import { MARK_SIZES, choiceMarks, markGroups, markSizes, markingOptions, productSummary, volumeTiers, type Marking } from "./pricing";
 import type { ProductHeading } from "./productSeo";
 import { VolumeTiers } from "./VolumeTiers";
 import { DesignStep } from "../design/DesignStep";
@@ -103,14 +103,7 @@ export function ShopProduct({ brand: brandProp, model, product, warehouse, price
   const positions = groups.flatMap((g) => g.zones);
   const [marks, setMarks] = useState<Marking[]>(options.kind === "placa" ? options.choices.flatMap(choiceMarks) : []);
   const [nextMarkId, setNextMarkId] = useState(100);
-  const sizesFor = (m: Marking) =>
-    m.technique === "DTF UV"
-      ? [m.size]
-      : /manga|pecho (izquierdo|derecho)|frontal/i.test(m.position) && options.kind === "gorra"
-        ? ["A6"]
-        : /manga/i.test(m.position)
-          ? ["A6", "A5"]
-          : ["A6", "A5", "A4", "A3"];
+  const sizesFor = (m: Marking) => markSizes(m, options.kind);
   const [askLogo, setAskLogo] = useState(false);
   // Mejora propia: el paso de personalización empieza abierto si el artículo admite marcaje.
   const [markingOpen, setMarkingOpen] = useState(positions.length > 0);

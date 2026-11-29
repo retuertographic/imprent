@@ -7,10 +7,12 @@
  * «Pedido desde» = el importe total del pedido más pequeño que se puede hacer en la categoría (sin IGIC y sin
  * envío): para cada producto, su cantidad mínima × el precio por unidad en esa cantidad, y el más bajo de
  * todos. No es el precio por unidad del tramo de más volumen (0,03 € de un lápiz en 5.000 uds. parecía reclamo).
- * - Ropa, Ropa laboral y Merchandising: `minimumOrder` (`merch/productJsonLd.ts`), el mismo cálculo que la
- *   ficha (`quoteOrder`) con la tarifa del día (merch-pricing.json / roly-pricing.json) en la cantidad mínima
- *   de cada talla y color (mínimo y múltiplo del embalaje), sin marcaje. Solo cuentan los modelos que salen
- *   en el listado de la categoría (`lists` de `shop-data/<grupo>.json`).
+ * - Ropa, Ropa laboral y Merchandising: con un marcaje incluido (lo que vende Seritene: el producto con logo).
+ *   `minimumMarkedOrder` (`merch/productJsonLd.ts`): el «Total del pedido» de la ficha (`quoteOrder`) con la
+ *   tarifa del día (merch-pricing.json / roly-pricing.json) en la cantidad mínima de cada talla y color (mínimo
+ *   y múltiplo del embalaje) y el marcaje más barato que ofrece su ficha (DTF A6, o el logo DTF UV del
+ *   artículo). Sin marcaje calculable («Lo quiero con mi logo») el producto no cuenta. Solo cuentan los
+ *   modelos que salen en el listado de la categoría (`lists` de `shop-data/<grupo>.json`).
  * - Fullprint: primer tramo de cada variante (`tier.min`) con `calculatePrice` (tela y enganche por defecto).
  *   La impresión va incluida: es el producto.
  * - Imprenta: `printQuote` en la cantidad más pequeña con tarifa de cada producto y variante (250 tarjetas,
@@ -27,7 +29,7 @@ import { eventProducts, medalProduct } from "./eventos/data.generated";
 import type { StaticProductData } from "./eventos/types";
 import { fullprintModels } from "./fullprint/data";
 import { calculatePrice } from "./fullprint/pricing";
-import { minimumOrder } from "./merch/productJsonLd";
+import { minimumMarkedOrder } from "./merch/productJsonLd";
 import { productKind } from "./merch/productSeo";
 import { getMerchProduct } from "./merch/serverData";
 import type { Brand, MerchPageData } from "./merch/types";
@@ -46,7 +48,7 @@ export type HomeCategory = {
   image: { src: string; srcSet?: string; width: number; height: number; fit: "contain" | "cover" } | null;
   /** Importe del pedido más pequeño en céntimos (sin IGIC ni envío), o null si no hay precio publicado. */
   fromCents: number | null;
-  /** De qué sale ese importe («250 tarjetas», «1 camiseta sin marcaje»); vacío sin precio. */
+  /** De qué sale ese importe («250 tarjetas», «1 camiseta con logo DTF A6»); vacío sin precio. */
   fromLabel: string;
 };
 
@@ -101,9 +103,10 @@ function shopFrom(group: ShopGroup, slug?: string) {
     (getGroupData(group).lists[listId] ?? []).map((key) => {
       const model = merchModel(group, key);
       const data = model && getMerchProduct(model.id, model.brand);
-      const order = data && minimumOrder(data);
+      const order = data && minimumMarkedOrder(data);
       if (!data || !order) return null;
-      return { cents: order.totalCents, label: `${merchUnits(data, order.quantity)} sin marcaje` };
+      const logo = order.mark.technique === "DTF UV" ? "con logo" : `con logo ${order.mark.technique} ${order.mark.size}`;
+      return { cents: order.totalCents, label: `${merchUnits(data, order.quantity)} ${logo}` };
     }),
   );
 }
