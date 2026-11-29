@@ -93,58 +93,168 @@ export const whatsappLinks = {
   equipaciones: wa("Hola Seritene, queremos equipaciones personalizadas para nuestro club o equipo. Deporte: … Prendas: … Número de jugadores: …"),
 };
 
-export type NavCategory = {
+/**
+ * Menú principal de la cabecera (SiteHeader): entradas de la barra, en orden. Las que tienen `groups` abren
+ * un panel (mega-menú en escritorio, acordeón en móvil); el resto son enlaces directos.
+ * - `thumb`: miniatura del panel de escritorio (ruta en public/sites/seritene). Son las copias de 360 px de la
+ *   foto de un producto representativo de la subcategoría (thumbs/360/…, 2–8 KB) y solo se piden al abrir el panel.
+ * - `icon`: icono de lucide-react (mapa `navIcons` de SiteHeader) para entradas sin foto (servicios, técnicas).
+ * - `text`: frase corta bajo el nombre (solo en Servicios, para ayudar a elegir).
+ */
+export type NavIcon =
+  | "serigrafia"
+  | "bordado"
+  | "dtf"
+  | "fullprint"
+  | "dtfMetros"
+  | "rotulacion"
+  | "vehiculos"
+  | "escaparates"
+  | "soportes"
+  | "banderas"
+  | "textil"
+  | "equipaciones"
+  | "imprenta"
+  | "eventos"
+  | "diseno"
+  | "medallas";
+export type NavLink = { name: string; href: string; thumb?: string; icon?: NavIcon; text?: string };
+export type NavGroup = { title: string; links: NavLink[]; /** Fila de enlaces cortos bajo las tarjetas. */ compact?: boolean };
+export type NavEntry = {
   name: string;
   href: string;
-  links?: { name: string; href: string }[];
+  /** Texto del enlace destacado del panel («Ver toda la ropa»). */
+  allLabel?: string;
+  /** Imagen del enlace destacado (escritorio). */
+  feature?: { image: string; title: string; text: string; href: string };
+  groups?: NavGroup[];
 };
 
-export const navCategories: NavCategory[] = [
+const gor = (photo: string) => `/thumbs/360/gor/${photo}.webp`;
+
+export const navMenu: NavEntry[] = [
   {
     name: "Ropa",
     href: "/ropa/",
-    links: [
-      ["Camisetas", "camisetas"],
-      ["Sudaderas", "sudaderas"],
-      ["Polos", "polos"],
-      ["Pantalones", "pantalones"],
-      ["Abrigos y chaquetas", "abrigos"],
-      ["Ropa deportiva", "deporte"],
-      ["Ropa laboral", "laboral"],
-    ]
-      .map(([name, slug]) => ({ name, href: `/ropa/${slug}/` }))
-      // Producción enlaza /ropa/gorras/, que redirige (308) a la categoría de merchandising.
-      .concat({ name: "Gorras", href: "/merchandising/gorras/" }),
+    allLabel: "Ver toda la ropa",
+    feature: { image: "/optimized/mockup-ropa-360.webp", title: "Ropa personalizada", text: "Con tu logo, para empresas, clubes y eventos.", href: "/textil-personalizado/" },
+    groups: [
+      {
+        title: "Categorías",
+        links: [
+          { name: "Camisetas", href: "/ropa/camisetas/", thumb: "/thumbs/360/images/jhk/jhktshirt_tsra190_0.webp" },
+          { name: "Sudaderas", href: "/ropa/sudaderas/", thumb: gor("1068_05_1_1") },
+          { name: "Polos", href: "/ropa/polos/", thumb: gor("6617_56_1_1") },
+          { name: "Pantalones", href: "/ropa/pantalones/", thumb: gor("0461_58_1_1") },
+          { name: "Abrigos y chaquetas", href: "/ropa/abrigos/", thumb: gor("1107_05_1_1") },
+          { name: "Ropa deportiva", href: "/ropa/deporte/", thumb: gor("0201_195_1_1") },
+          { name: "Ropa laboral", href: "/ropa/laboral/", thumb: gor("0400_55_1_1") },
+          // Producción enlaza /ropa/gorras/, que redirige (308) a la categoría de merchandising.
+          { name: "Gorras", href: "/merchandising/gorras/", thumb: gor("1470_60_1_1") },
+        ],
+      },
+      {
+        title: "Personalízala con",
+        compact: true,
+        links: [
+          { name: "Serigrafía", href: "/serigrafia/", icon: "serigrafia" },
+          { name: "Bordado", href: "/bordado/", icon: "bordado" },
+          { name: "DTF", href: "/dtf/", icon: "dtf" },
+          { name: "Fullprint", href: "/fullprint/", icon: "fullprint" },
+          { name: "Equipaciones deportivas", href: "/equipaciones-deportivas/", icon: "equipaciones" },
+        ],
+      },
+    ],
   },
   {
     name: "Merchandising",
     href: "/merchandising/",
-    links: [
-      ["Bolsas", "bolsas"],
-      ["Gorras", "gorras"],
-      ["Tazas", "tazas"],
-      ["Botellas", "botellas"],
-      ["Libretas", "libretas"],
-      ["Bolígrafos", "boligrafos"],
-      ["Llaveros", "llaveros"],
-      ["Mochilas", "mochilas"],
-      ["Tecnología", "tecnologia"],
-    ].map(([name, slug]) => ({ name, href: `/merchandising/${slug}/` })),
+    allLabel: "Ver todo el merchandising",
+    feature: { image: "/optimized/mockup-merchandising-360.webp", title: "Catálogos", text: "Prendas, ideas fullprint y productos promocionales.", href: "/catalogos/" },
+    groups: [
+      {
+        title: "Categorías",
+        links: [
+          { name: "Bolsas", href: "/merchandising/bolsas/", thumb: gor("1072_143_1_1") },
+          { name: "Gorras", href: "/merchandising/gorras/", thumb: gor("1470_60_1_1") },
+          { name: "Tazas", href: "/merchandising/tazas/", thumb: gor("1213_271_1_1") },
+          { name: "Botellas", href: "/merchandising/botellas/", thumb: gor("1553_226_1_1") },
+          { name: "Libretas", href: "/merchandising/libretas/", thumb: gor("1324_450_1_1") },
+          { name: "Bolígrafos", href: "/merchandising/boligrafos/", thumb: gor("1064_31_1_1") },
+          { name: "Llaveros", href: "/merchandising/llaveros/", thumb: gor("1364_60_1_1") },
+          { name: "Mochilas", href: "/merchandising/mochilas/", thumb: gor("1200_255_1_1") },
+          { name: "Tecnología", href: "/merchandising/tecnologia/", thumb: gor("1057_248_1_1") },
+        ],
+      },
+      {
+        title: "También",
+        compact: true,
+        links: [
+          { name: "Medallas personalizadas", href: "/merchandising/medallas-personalizadas/", icon: "medallas" },
+          { name: "Trofeos, pulseras y vasos", href: "/eventos/", icon: "eventos" },
+          { name: "Fullprint: lanyards, toallas…", href: "/fullprint/", icon: "fullprint" },
+        ],
+      },
+    ],
   },
-  { name: "Fullprint", href: "/fullprint/" },
-  { name: "DTF por metros", href: "/dtf-x-metros/" },
+  {
+    name: "Servicios",
+    href: "/servicios/",
+    allLabel: "Ver todos los servicios",
+    feature: { image: "/trabajos/proyecto-15-400.webp", title: "Trabajos reales", text: "Mira lo que hemos hecho para otros clientes.", href: "/trabajos/" },
+    groups: [
+      {
+        title: "Técnicas de marcaje",
+        links: [
+          { name: "Serigrafía", href: "/serigrafia/", icon: "serigrafia", text: "Series con el mismo diseño" },
+          { name: "Bordado", href: "/bordado/", icon: "bordado", text: "Polos, gorras y ropa de trabajo" },
+          { name: "DTF", href: "/dtf/", icon: "dtf", text: "A todo color, desde 1 unidad" },
+          { name: "Fullprint y sublimación", href: "/fullprint/", icon: "fullprint", text: "El diseño ocupa toda la prenda" },
+          { name: "DTF por metros", href: "/dtf-x-metros/", icon: "dtfMetros", text: "Tus transfers listos para planchar" },
+        ],
+      },
+      {
+        title: "Rotulación y publicidad",
+        links: [
+          { name: "Rotulación", href: "/rotulacion/", icon: "rotulacion", text: "Lonas, rótulos y cartelería" },
+          { name: "Rotulación de vehículos", href: "/rotulacion-vehiculos/", icon: "vehiculos", text: "Furgonetas y coches de empresa" },
+          { name: "Vinilo para escaparates", href: "/vinilo-escaparates/", icon: "escaparates", text: "Logo, horario y promociones" },
+          { name: "Soportes publicitarios", href: "/soportes-publicitarios/", icon: "soportes", text: "Lonas, carpas y photocalls" },
+          { name: "Banderas y roll-ups", href: "/banderas-rollups/", icon: "banderas", text: "Para ferias, eventos y fachadas" },
+        ],
+      },
+      {
+        title: "Más servicios",
+        links: [
+          { name: "Textil personalizado", href: "/textil-personalizado/", icon: "textil", text: "Ropa con tu marca, de principio a fin" },
+          { name: "Equipaciones deportivas", href: "/equipaciones-deportivas/", icon: "equipaciones", text: "Para clubes y equipos" },
+          { name: "Imprenta", href: "/imprenta/", icon: "imprenta", text: "Tarjetas, flyers y dípticos" },
+          { name: "Eventos", href: "/eventos/", icon: "eventos", text: "Trofeos, placas, pulseras y vasos" },
+          { name: "Diseño gráfico", href: "/diseno-grafico/", icon: "diseno", text: "Identidad visual y adaptación" },
+        ],
+      },
+    ],
+  },
   { name: "Imprenta", href: "/imprenta/" },
   { name: "Soportes publicitarios", href: "/soportes-publicitarios/" },
   { name: "Eventos", href: "/eventos/" },
 ];
 
+/** Menú «Más sobre Seritene» (escritorio) y bloque final del menú móvil. */
 export const utilityLinks: [string, string][] = [
-  ["Nuestro equipo", "/sobre-nosotros/"],
-  ["Servicios", "/servicios/"],
   ["Trabajos reales", "/trabajos/"],
+  ["Zonas de servicio", "/zonas/"],
+  ["Nuestro equipo", "/sobre-nosotros/"],
   ["Catálogos", "/catalogos/"],
   ["Contacto", "/contacto/"],
 ];
+
+/** Bloque de ayuda de los paneles del menú. */
+export const navHelp = {
+  title: "¿No sabes qué elegir?",
+  finder: { label: "Pregunta a Seribot", href: "/encuentra-tu-producto/" },
+  whatsapp: wa("Hola Seritene, no sé qué producto o servicio elegir. Os cuento lo que necesito: "),
+};
 
 export const services = [
   { name: "Ropa", href: "/ropa/", label: "TU LOGO, TU ESTILO", text: "Camisetas, sudaderas y mucho más.", image: "mockup-ropa" },
