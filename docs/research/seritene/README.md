@@ -39,8 +39,18 @@ Son una foto del sitio en noviembre de 2026: si el cliente cambia precios o prod
 2. `HomeMotion` envuelve toda la portada: `[data-enter]` (aparición) y `[data-scrub]` (`--scrub` −1…1).
    - `HomeHero` (primera pantalla, componente de servidor; estilos en `home-v2.css`): H1 con la propuesta de
      valor, buscador, «Ver catálogo» / WhatsApp, franja de garantías (`homeHeroProofs`), 8 categorías con
-     precio «desde» calculado en el build (`homeCategories.ts`, a partir de los datos de cada catálogo) y
+     «Pedido desde X €» calculado en el build (`homeCategories.ts`, a partir de los datos de cada catálogo) y
      «Cómo se pide» en 4 pasos (`homeOrderSteps`, derivados de `orderSteps`).
+     «Pedido desde» es el importe total del pedido más pequeño de la categoría (cantidad mínima × precio por
+     unidad en esa cantidad, el mínimo de todos sus productos; sin IGIC ni envío; ropa y merchandising sin
+     marcaje), con debajo de qué sale (`fromLabel`: «250 pulseras», «1 roll-up»). Antes era el precio por
+     unidad más bajo (tramo de máximo volumen: 0,03 € de un lápiz en 5.000 uds., 0,28 € del vaso en 10.000),
+     que parecía reclamo. Ropa y merchandising usan `minimumOrder` (`merch/productJsonLd.ts`: el cálculo de la
+     ficha con la tarifa del día y el mínimo/múltiplo del embalaje de cada talla y color); fullprint, el primer
+     tramo con `calculatePrice`; imprenta, `printQuote` en la cantidad más pequeña con tarifa; soportes, el
+     precio de 1 unidad de las tarjetas «Desde» (las calculadoras por m² admiten medidas desde 1 cm: no hay un
+     pedido mínimo fiable); eventos, la tabla de precios de cada ficha (cantidad más pequeña con precio × su
+     unitario más barato). DTF por metros: sin tarifa publicada → «Consultar precio».
    - `HomeProjects` (carrusel 3D, autoplay 2,5 s + lightbox de 20 trabajos con Base UI Dialog),
      `ConfidenceSection` (+35 años), `AudiencesSection`, `SocialSection` (4 reels), `HomeTeam` (baraja de
      10 personas, autoplay 1,8 s), `HelpSection` (FAQ en `<details>`).

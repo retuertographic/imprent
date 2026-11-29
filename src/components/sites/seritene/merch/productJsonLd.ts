@@ -70,6 +70,23 @@ function entryPrice(product: MerchProduct, v: MerchVariant): { cents: number; qu
   }
 }
 
+/**
+ * Pedido más pequeño del modelo (sin marcaje, sin IGIC ni envío): de las variantes con precio, la de menor
+ * importe en su cantidad mínima (`cents` = unitario × cantidad, el «Total» que da la ficha con esa cantidad).
+ * Usa la tarifa del día como `productOffer`; null si ninguna variante tiene precio calculable.
+ */
+export function minimumOrder(data: MerchPageData): { totalCents: number; quantity: number } | null {
+  const p = withModelPricing(data.product, modelPricing(data.brand, data.id).pricing);
+  let best: { totalCents: number; quantity: number } | null = null;
+  for (const v of p.variants) {
+    const price = entryPrice(p, v);
+    if (!price) continue;
+    const totalCents = price.cents * price.quantity;
+    if (!best || totalCents < best.totalCents) best = { totalCents, quantity: price.quantity };
+  }
+  return best;
+}
+
 const euros = (cents: number) => (cents / 100).toFixed(2);
 const absolute = (src: string) => (src.startsWith("/") ? `${ORIGIN}${src}` : src);
 const plain = (s: string) => s.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
