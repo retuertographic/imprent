@@ -265,14 +265,14 @@ function demoArt(kind='type'){
   if(kind==='tone'){
     ctx.fillStyle='#000000';ctx.fillRect(0,0,c.width,c.height);
     const grad=ctx.createRadialGradient(500,420,25,620,580,650);grad.addColorStop(0,'#edffc9');grad.addColorStop(.35,'#7bcb3e');grad.addColorStop(.65,'#b890d8');grad.addColorStop(1,'#000000');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(600,550,480,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#f2f6de';ctx.font='900 225px Arial';ctx.textAlign='center';ctx.fillText('WILD',600,590);ctx.fillText('IDEAS',600,795);ctx.font='bold 37px Arial';ctx.fillText('SERITENE · FÁBRICA DE IDEAS',600,1040);
+    ctx.fillStyle='#f2f6de';ctx.font='900 225px Arial';ctx.textAlign='center';ctx.fillText('WILD',600,590);ctx.fillText('IDEAS',600,795);ctx.font='bold 37px Arial';ctx.fillText('FÁBRICA DE IDEAS',600,1040);
   }else{
     ctx.fillStyle='#cdecae';ctx.beginPath();ctx.arc(600,460,420,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#4aaf25';for(let n=0;n<16;n++){ctx.save();ctx.translate(600,460);ctx.rotate(n*Math.PI/8);ctx.fillRect(-28,-460,56,920);ctx.restore();}
     ctx.fillStyle='#cdecae';ctx.beginPath();ctx.arc(600,460,340,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#20251f';ctx.textAlign='center';ctx.font='900 220px Arial';ctx.fillText('GOOD',600,425);ctx.fillText('VIBES',600,630);
     ctx.font='bold 36px Arial';ctx.fillText('HECHO PARA DESTACAR',600,820);
-    ctx.font='bold 30px Arial';ctx.fillStyle='#367b20';ctx.fillText('SERITENE®',600,970);
+    ctx.font='bold 30px Arial';ctx.fillStyle='#367b20';ctx.fillText('TU LOGO AQUÍ',600,970);
   }
   return c;
 }
@@ -491,7 +491,7 @@ $('#downloadTone').onclick=async()=>{
   try{
     const c=toneResult.canvas,ctx=c.getContext('2d',{willReadFrequently:true});
     const blob=await encodePNG(c.width,c.height,(y,h)=>ctx.getImageData(0,y,c.width,h).data,p=>$('#downloadTone').textContent=`Exportando ${p}%…`);
-    downloadBlob(blob,`seritene-semitono-${num(toneResult.w)}x${num(toneResult.h)}cm-300ppp.png`);toast('PNG transparente generado con tamaño real a 300 ppp.');
+    downloadBlob(blob,`semitono-${num(toneResult.w)}x${num(toneResult.h)}cm-300ppp.png`);toast('PNG transparente generado con tamaño real a 300 ppp.');
   }catch(e){toast(e.message);}finally{busy=false;$('#downloadTone').disabled=false;$('#downloadTone').textContent='↓ Descargar PNG transparente';}
 };
 function exportIssues(){
@@ -518,11 +518,11 @@ $('#confirmExport').onclick=async()=>{
       const f=DPI/2.54;for(const i of frozen){const b=bounds(i);if((i.y+b.h)*f<y||i.y*f>y+rows)continue;drawItem(ctx,i,f,y,true);}
       return ctx.getImageData(0,0,w,rows).data;
     },p=>{$('#exportProgress progress').value=p;$('#exportProgress p').textContent=`Preparando el PNG… ${p}%`;});
-    const base=$('#jobName').value.trim().replace(/[^\p{L}\p{N}_ -]/gu,'').slice(0,70)||'seritene-dtf';
+    const base=$('#jobName').value.trim().replace(/[^\p{L}\p{N}_ -]/gu,'').slice(0,70)||'plancha-dtf';
     const name=`${base}-57x${num(length)}cm-300ppp.png`;
     if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=URL.createObjectURL(blob);
     $('#downloadAgain').href=downloadURL;$('#downloadAgain').download=name;$('#downloadAgain').click();
-    $('#whatsappExport').href='https://wa.me/34641782535?text='+encodeURIComponent(`Hola Seritene, he preparado una plancha DTF de 57 × ${num(length)} cm con ${items.length} diseños. Adjunto el PNG original a 300 ppp como documento para que lo reviséis.`);
+    $('#whatsappExport').href='https://wa.me/34641782535?text='+encodeURIComponent(`Hola, he preparado una plancha DTF de 57 × ${num(length)} cm con ${items.length} diseños. Adjunto el PNG original a 300 ppp como documento para que lo reviséis.`);
     $('#exportDone').hidden=false;$('#confirmExport').hidden=true;$('#exportProgress').hidden=true;
   }catch(e){toast(e.message);$('#exportProgress').hidden=true;}
   finally{busy=false;$('#confirmExport').disabled=false;canvas.width=1;canvas.height=1;renderAll();}
@@ -532,7 +532,7 @@ $$('[data-close]').forEach(b=>b.onclick=()=>{if(busy&&b.dataset.close==='exportD
 $('#exportDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('#saveProject').onclick=async()=>{
   if(!items.length)return toast('Añade algún diseño antes de guardar el proyecto.');
-  try{const used=[...new Set(items.map(i=>i.assetId))];const project={format:'seritene-dtf',version:1,length,items,assets:used.map(id=>{const a=assets.get(id);return {id,name:a.name,sourceWidth:a.sourceWidth,sourceHeight:a.sourceHeight,isHalftone:a.isHalftone,data:a.canvas.toDataURL('image/png')};})};downloadBlob(new Blob([JSON.stringify(project)],{type:'application/json'}),'mi-proyecto.seritene');dirty=false;toast('Proyecto guardado con los diseños y sus posiciones.');}catch(e){toast('No se pudo guardar el proyecto. Prueba con menos imágenes.');}
+  try{const used=[...new Set(items.map(i=>i.assetId))];const project={format:'dtf-proyecto',version:1,length,items,assets:used.map(id=>{const a=assets.get(id);return {id,name:a.name,sourceWidth:a.sourceWidth,sourceHeight:a.sourceHeight,isHalftone:a.isHalftone,data:a.canvas.toDataURL('image/png')};})};downloadBlob(new Blob([JSON.stringify(project)],{type:'application/json'}),'mi-proyecto-dtf.json');dirty=false;toast('Proyecto guardado con los diseños y sus posiciones.');}catch(e){toast('No se pudo guardar el proyecto. Prueba con menos imágenes.');}
 };
 $('#loadProject').onclick=()=>$('#projectFile').click();
 $('#projectFile').onchange=async e=>{
@@ -541,7 +541,7 @@ $('#projectFile').onchange=async e=>{
   try{
     if(file.size>160*1024*1024)throw new Error('El proyecto supera el límite de 160 MB.');
     const p=JSON.parse(await file.text());
-    if(p.format!=='seritene-dtf'||p.version!==1||!Array.isArray(p.assets)||!Array.isArray(p.items)||p.items.length>300||p.assets.length>100||!Number.isFinite(p.length)||p.length<10||p.length>300)throw new Error('El proyecto no tiene un formato válido.');
+    if(!['dtf-proyecto','seritene-dtf'].includes(p.format)||p.version!==1||!Array.isArray(p.assets)||!Array.isArray(p.items)||p.items.length>300||p.assets.length>100||!Number.isFinite(p.length)||p.length<10||p.length>300)throw new Error('El proyecto no tiene un formato válido.');
     const mapped=new Map();
     for(const a of p.assets){
       if(typeof a.id!=='string'||mapped.has(a.id)||typeof a.name!=='string'||!/^data:image\/png;base64,/.test(a.data))throw new Error('El proyecto contiene una imagen no válida.');
