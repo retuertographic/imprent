@@ -12,7 +12,11 @@
  *  - index.html: se quita el <script> que inyecta Cloudflare (/cdn-cgi/challenge-platform),
  *    que no es de la app y daría 404 fuera de su host;
  *  - index.html: los enlaces a seritene.com (logo, «Volver a Seritene», Privacidad) pasan a
- *    rutas relativas del clon (../ y ../politica-privacidad/), válidas con o sin basePath.
+ *    rutas relativas del clon (../ y ../politica-privacidad/), válidas con o sin basePath;
+ *  - index.html, app.mjs y style.css: el estudio no muestra la marca en ningún sitio (título, logo,
+ *    botones, textos, pie, mensajes de WhatsApp) y los archivos que descarga el cliente (plancha,
+ *    semitono, proyecto y diseño de ejemplo) llevan nombres genéricos (`HTML_PATCHES`, `APP_PATCHES`,
+ *    `CSS_PATCHES`). Solo quedan la dirección del mailto y la compatibilidad con proyectos «.seritene».
  * WhatsApp, email y los recursos de terceros (Google Fonts; Transformers.js en jsDelivr y el
  * modelo BEN2 en Hugging Face para «Eliminar fondo») se dejan como están.
  */
@@ -34,7 +38,59 @@ const HTML_PATCHES = [
     'href="../politica-privacidad/"',
     1,
   ],
+  // Archivos que descarga el cliente con nombre genérico, sin la marca (petición de la agencia).
+  ["nombre por defecto de la plancha → genérico", 'value="mi-plancha-seritene"', 'value="mi-plancha-dtf"', 1],
+  ["abrir proyecto: acepta .json además de .seritene", 'accept=".seritene,application/json"', 'accept=".json,.seritene,application/json"', 1],
+  // Estudio sin la marca en ningún texto visible (petición de la agencia).
+  ["título de la pestaña", "<title>Estudio DTF · Seritene</title>", "<title>Estudio DTF</title>", 1],
+  ["icono de la pestaña con el logo", '<link rel="icon" href="./seritene-logo.webp">', "", 1],
+  [
+    "logo de la cabecera y su separador",
+    '<a class="brand" href="../" target="_blank" rel="noopener"><img src="./seritene-logo.webp" alt="Seritene" width="118" height="48"></a>\n <span class="header-divider"></span>',
+    "",
+    1,
+  ],
+  ["enlace de vuelta a la web", "Volver a Seritene <span", "Volver a la web <span", 1],
+  ["mensaje de WhatsApp del aviso final", "text=Hola%20Seritene%2C%20he%20preparado", "text=Hola%2C%20he%20preparado", 1],
+  ["botón de WhatsApp", "Hablar con Seritene ↗", "Hablar por WhatsApp ↗", 1],
+  [
+    "email visible (el enlace mailto se mantiene para poder enviar)",
+    'También puedes enviarlo a <a href="mailto:info@seritene.com">info@seritene.com</a>.',
+    'También puedes enviarlo <a href="mailto:info@seritene.com">por email</a>.',
+    1,
+  ],
+  ["guía: a quién se envía el PNG", "como documento a Seritene, sin hacer espejo.", "como documento al taller, sin hacer espejo.", 1],
+  ["pie", "<span>SERITENE® <span class=\"muted\">· FÁBRICA DE IDEAS</span></span>", "<span>ESTUDIO DTF <span class=\"muted\">· FÁBRICA DE IDEAS</span></span>", 1],
 ];
+
+/**
+ * Sustituciones en app.mjs: los archivos que genera el estudio (plancha PNG, semitono, proyecto guardado y
+ * diseño de ejemplo) no llevan el nombre de la marca. Los proyectos guardados con el formato antiguo
+ * («seritene-dtf», «.seritene») se siguen pudiendo abrir.
+ */
+const APP_PATCHES = [
+  ["nombre de la plancha si se deja vacío", "||'seritene-dtf';", "||'plancha-dtf';", 1],
+  ["PNG del semitono", "`seritene-semitono-${", "`semitono-${", 1],
+  ["formato del proyecto guardado", "format:'seritene-dtf'", "format:'dtf-proyecto'", 1],
+  ["abrir proyecto: formato nuevo y antiguo", "p.format!=='seritene-dtf'", "!['dtf-proyecto','seritene-dtf'].includes(p.format)", 1],
+  ["archivo del proyecto guardado", "'mi-proyecto.seritene'", "'mi-proyecto-dtf.json'", 1],
+  [
+    "diseño de ejemplo (semitono) sin la marca",
+    "ctx.fillText('SERITENE · FÁBRICA DE IDEAS',600,1040);",
+    "ctx.fillText('FÁBRICA DE IDEAS',600,1040);",
+    1,
+  ],
+  [
+    "diseño de ejemplo (Good vibes) sin la marca",
+    "ctx.font='bold 30px Arial';ctx.fillStyle='#367b20';ctx.fillText('SERITENE®',600,970);",
+    "ctx.font='bold 30px Arial';ctx.fillStyle='#367b20';ctx.fillText('TU LOGO AQUÍ',600,970);",
+    1,
+  ],
+  ["mensaje de WhatsApp tras exportar", "`Hola Seritene, he preparado", "`Hola, he preparado", 1],
+];
+
+/** Sustituciones en style.css (solo un comentario con la marca). */
+const CSS_PATCHES = [["comentario con la marca", "Seritene 361 C", "verde 361 C", 1]];
 const CLOUDFLARE_SCRIPT = /<script>\(function\(\)\{function c\(\)\{[\s\S]*?\/cdn-cgi\/challenge-platform\/[\s\S]*?<\/script>/g;
 
 const TEXT = /\.(html|css|m?js|json|svg|txt)$/i;
@@ -75,15 +131,20 @@ async function download(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-function patchIndex(text) {
-  let out = text.replace(CLOUDFLARE_SCRIPT, "");
-  for (const [label, find, replace, times] of HTML_PATCHES) {
+function applyPatches(text, patches, file) {
+  let out = text;
+  for (const [label, find, replace, times] of patches) {
     const count = out.split(find).length - 1;
     if (count !== times) {
-      console.warn(`! «${label}»: se esperaban ${times} coincidencias y hay ${count}; revisa index.html`);
+      console.warn(`! «${label}»: se esperaban ${times} coincidencias y hay ${count}; revisa ${file}`);
     }
     out = out.split(find).join(replace);
   }
+  return out;
+}
+
+function patchIndex(text) {
+  const out = applyPatches(text.replace(CLOUDFLARE_SCRIPT, ""), HTML_PATCHES, "index.html");
   if (/cdn-cgi|seritene-dtf-studio|chatgpt\.site/.test(out)) {
     console.warn("! index.html sigue mencionando el host original o Cloudflare; revísalo");
   }
@@ -116,6 +177,8 @@ for (const [rel, body] of files) {
   if (TEXT.test(rel)) files.set(rel, Buffer.from(body.toString("utf8").replace(/\r\n/g, "\n")));
 }
 files.set("index.html", Buffer.from(patchIndex(files.get("index.html").toString("utf8"))));
+files.set("app.mjs", Buffer.from(applyPatches(files.get("app.mjs").toString("utf8"), APP_PATCHES, "app.mjs")));
+files.set("style.css", Buffer.from(applyPatches(files.get("style.css").toString("utf8"), CSS_PATCHES, "style.css")));
 
 let existing = [];
 try {
